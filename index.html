@@ -26,6 +26,7 @@ button{font:inherit;background:#3d4a63;color:#fff;border:0;border-radius:8px;pad
 #gcalc .key.press rect{fill:#ffe94d;stroke:#d00000;stroke-width:4}
 #gcalc .key.press text{fill:#000}
 button.ring{outline:4px solid #ffd84a;outline-offset:3px;box-shadow:0 0 14px #ffd84a}
+#gcalc .key.dim text{fill:#6f6f6f}
 </style></head><body>
 <h1>Turns: what to press</h1>
 <div id="scene"></div>
@@ -42,6 +43,7 @@ button.ring{outline:4px solid #ffd84a;outline-offset:3px;box-shadow:0 0 14px #ff
 </div>
 <p class="note">Worksheet, Step 2: press AC once at the start. In the last row BIG is already on the screen, so do not press AC.<br>Want to see just one option? Click the button that matches it.</p>
 <script>
+document.querySelectorAll(".key").forEach(function(g){var l=g.dataset.k,x=+g.firstChild.getAttribute("x");if((/^[A-F]$/.test(l)&&x>200&&x<420)||l.indexOf("MR")===0||l.indexOf("M+")===0)g.classList.add("dim")});
 const K={};document.querySelectorAll(".key").forEach(g=>{if(!K[g.dataset.k])K[g.dataset.k]=g});
 const BIG="1260000";
 const S=[
