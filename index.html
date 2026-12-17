@@ -25,6 +25,7 @@ button{font:inherit;background:#3d4a63;color:#fff;border:0;border-radius:8px;pad
 #gcalc .key text{fill:#f2f2f2;font-weight:bold}
 #gcalc .key.press rect{fill:#ffe94d;stroke:#d00000;stroke-width:4}
 #gcalc .key.press text{fill:#000}
+button.ring{outline:4px solid #ffd84a;outline-offset:3px;box-shadow:0 0 14px #ffd84a}
 </style></head><body>
 <h1>Turns: what to press</h1>
 <div id="scene"></div>
@@ -34,12 +35,12 @@ button{font:inherit;background:#3d4a63;color:#fff;border:0;border-radius:8px;pad
 <div id="cap"></div>
 <div class="row">
  <button onclick="play(0)">▶ Play all</button>
- <button onclick="play(1)">The mistake</button>
- <button onclick="play(2)">The right way</button>
- <button onclick="play(3)">Whole sequence</button>
+ <button id="b1" onclick="play(1)">The mistake</button>
+ <button id="b2" onclick="play(2)">The right way</button>
+ <button id="b3" onclick="play(3)">Whole sequence</button>
  <button id="pz" onclick="pause()">Pause</button>
 </div>
-<p class="note">Worksheet, Step 2: press AC once at the start. In the last row BIG is already on the screen, so do not press AC.</p>
+<p class="note">Worksheet, Step 2: press AC once at the start. In the last row BIG is already on the screen, so do not press AC.<br>Want to see just one option? Click the button that matches it.</p>
 <script>
 const K={};document.querySelectorAll(".key").forEach(g=>{if(!K[g.dataset.k])K[g.dataset.k]=g});
 const BIG="1260000";
@@ -82,15 +83,16 @@ function show(sc,st){
 }
 function step(){
   if(paused)return;
-  if(qi>=queue.length){timer=setTimeout(()=>{qi=0;step()},4000);return}
-  const [sc,st]=queue[qi++];
+  if(qi>=queue.length){timer=setTimeout(()=>{qi=0;step()},2000);return}
+  const q=queue[qi++],sc=q[0],st=q[1],lastStep=q[2];
+  for(var b=1;b<=3;b++)$('b'+b).classList.toggle('ring',S.indexOf(sc)===b-1);
   if(st.k){const el=K[st.k];el.classList.add('press');setTimeout(()=>el.classList.remove('press'),550)}
   show(sc,st);
-  timer=setTimeout(step,st.c?(st.k==="="||!st.k?4200:2400):1000);
+  timer=setTimeout(step,lastStep?8000:st.c?(st.k==="="||!st.k?4200:2400):1000);
 }
 function play(n){clearTimeout(timer);paused=false;$('pz').textContent='Pause';
   const sel=n===0?S:[S[n-1]];
-  queue=[];sel.forEach(function(sc){sc.steps.forEach(function(st){queue.push([sc,st])})});qi=0;step()}
+  queue=[];sel.forEach(function(sc){sc.steps.forEach(function(st,i){queue.push([sc,st,i===sc.steps.length-1])})});qi=0;step()}
 function pause(){paused=!paused;$('pz').textContent=paused?'Resume':'Pause';if(!paused){clearTimeout(timer);step()}}
 play(0);
 </script></body></html>
