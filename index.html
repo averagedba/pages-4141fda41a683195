@@ -50,13 +50,14 @@ const S=[
   {k:"AC",c:"\u2717 Pressing AC wipes BIG off the screen.",e:"",r:"0"},
   {k:"(",e:"(",r:"0",c:"Then an open bracket goes in first\u2026"},
   {k:"1",e:"(1",r:"1"},{k:"/",e:"(1/",r:"1"},{k:"3",e:"(1/3",r:"3"},
-  {k:")",e:"(1/3)",r:"0.3333333",c:"\u2717 As soon as the bracket closes, the screen shows 0.333\u2026 That is just \u201cone third\u201d. The calculator never saw BIG, so this is not the turns."}]},
+  {k:")",e:"(1/3)",r:"0.3333333",c:"As soon as the bracket closes, the screen shows 0.333\u2026 That is just \u201cone third\u201d."},
+  {k:"=",e:"(1/3)",r:"0.3333333",c:"\u2717 Pressing = changes nothing: still 0.333\u2026 The calculator never saw BIG, so this is not the turns."}]},
  {tag:"ok",title:"Part 1 \u00b7 Last row only \u00b7 \u2713 The right way",steps:[
   {c:"Start with BIG on the screen. Do NOT press AC.",e:"",r:BIG},
   {k:"x^y",e:BIG+"^",r:BIG,c:"1. Press x^y. It means “to the power of”."},
   {k:"(",e:BIG+"^(",r:"",c:"2. Open bracket."},
   {k:"1",e:BIG+"^(1",r:"1"},{k:"/",e:BIG+"^(1/",r:"1"},{k:"3",e:BIG+"^(1/3",r:"3",c:"3. Type 1, /, 3 inside the brackets."},
-  {k:")",e:BIG+"^(1/3)",r:"3",c:"4. Close bracket."},
+  {k:")",e:BIG+"^(1/3)",r:"0.3333333",c:"4. Close bracket. The screen shows 0.3333\u2026 here. That is normal. Keep going and press ="},
   {k:"=",e:BIG+"^(1/3)",r:"108.0082",c:"5. Press =. It shows 108.0082… so TURNS (rounded) = 108. Check: 108 × 108 × 108 = 1259712, close to BIG."}]}
 ];
 
@@ -71,7 +72,7 @@ num("11250","Row 1: 11250 \u00d7 WHOLE (3.5)");op("*");num("3.5");eq("39375","= 
 op("*");num("16","Row 2: \u00d7 length (16)");eq("630000","= 630000");
 op("*");num("16","Row 3: \u00d7 length again (16)");eq("10080000","= 10080000");
 op("/");num("8","Row 4: \u00f7 across (8)");eq("1260000","= 1260000. This is BIG. Do not press AC.");
-op("x^y","^","Row 5: cube root. BIG stays on the screen, then x^y ( 1 / 3 ) =");op("(");num("1");op("/");num("3");op(")");
+op("x^y","^","Row 5: cube root. BIG stays on the screen, then x^y ( 1 / 3 ) =");op("(");num("1");op("/");num("3");ex+=")";ky(")",ex,"0.3333333","0.3333\u2026 shows here. That is normal. Keep going and press =");last="0.3333333";
 eq("108.0082","TURNS (rounded) = 108. The whole of Step 2 is done.");
 S.push({tag:"ok",title:"Part 2 \u00b7 The whole of Step 2, start to finish",steps:P2});
 let timer=null,paused=false,queue=[],qi=0;
