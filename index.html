@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Turns: the cube root key presses</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#14171c;--panel:#1f242c;--key:#323a46;--keyhi:#ffd84a;--ok:#4ade80;--bad:#f87171;--fg:#eef1f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.4 -apple-system,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px}
+h1{font-size:22px;margin:0 0 4px}
+#scene{font-size:20px;font-weight:700;padding:6px 16px;border-radius:20px;margin:10px 0;min-height:38px}
+#scene.bad{background:#4a1d1d;color:var(--bad)}#scene.ok{background:#14391f;color:var(--ok)}
+.calc{width:94vw;max-width:860px}
+.key.press rect{fill:#ffe94d;stroke:#d00000;stroke-width:4}
+.key rect{transition:.12s}
+#cap{max-width:520px;text-align:center;margin:16px 0 6px;min-height:56px;font-size:19px}
+button{font:inherit;background:#3d4a63;color:#fff;border:0;border-radius:8px;padding:8px 18px;margin:4px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;justify-content:center}
+.note{color:#9aa4b2;font-size:15px;max-width:520px;text-align:center}
+
+#gcalc>rect:nth-of-type(1){fill:#262626;stroke:#555}
+#gcalc>rect:nth-of-type(2){fill:#c0392b;stroke:#c0392b}
+#gcalc>rect:nth-of-type(3){fill:#dcdcdc;stroke:#888}
+#gcalc>text{fill:#f2f2f2;font-weight:bold}
+#gcalc #disp{fill:#111}#gcalc #expr{fill:#444}
+#gcalc .key rect{fill:transparent;stroke:none}
+#gcalc .key text{fill:#f2f2f2;font-weight:bold}
+#gcalc .key.press rect{fill:#ffe94d;stroke:#d00000;stroke-width:4}
+#gcalc .key.press text{fill:#000}
+</style></head><body>
+<h1>Turns: what to press</h1>
+<div id="scene"></div>
+<div class="calc"><svg id="gcalc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 822 410" role="img" aria-label="galculator in scientific mode with the needed keys highlighted" font-family="Helvetica,Arial,sans-serif" font-size="19" fill="#222"><rect x="0" y="0" width="822" height="410" rx="5" fill="#f2f2f2" stroke="#555"/><rect x="0" y="0" width="822" height="36" rx="5" fill="#46515a" stroke="#46515a"/><text x="411" y="25" fill="#fff" text-anchor="middle" >galculator</text><text x="786" y="25" fill="#fff" text-anchor="middle" >×</text><text x="756" y="25" fill="#fff" text-anchor="middle" >^</text><text x="726" y="25" fill="#fff" text-anchor="middle" >v</text><text x="12" y="62" fill="#222" text-anchor="start" >File</text><text x="62" y="62" fill="#222" text-anchor="start" >Edit</text><text x="114" y="62" fill="#222" text-anchor="start" >View</text><text x="176" y="62" fill="#222" text-anchor="start" >Calculator</text><text x="282" y="62" fill="#222" text-anchor="start" >Help</text><rect x="10" y="76" width="662" height="84" rx="5" fill="#fff" stroke="#999"/><text x="654" y="132" fill="#222" text-anchor="end" font-size="38" font-weight="bold" id="disp">0</text><text x="654" y="104" fill="#555" text-anchor="end" font-size="18" id="expr"></text><g class="key" data-k="&lt;-"><rect x="682" y="76" width="130" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="747.0" y="102.0" fill="#111" text-anchor="middle" >&lt;-</text></g><g class="key" data-k="C"><rect x="682" y="122" width="61" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="712.5" y="148.0" fill="#111" text-anchor="middle" >C</text></g><g class="key" data-k="AC"><rect x="751" y="122" width="61" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="781.5" y="148.0" fill="#111" text-anchor="middle" >AC</text></g><g class="key" data-k="con v"><rect x="10" y="176" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="43.0" y="202.0" fill="#111" text-anchor="middle" >con v</text></g><g class="key" data-k="%"><rect x="10" y="222" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="43.0" y="248.0" fill="#111" text-anchor="middle" >%</text></g><g class="key" data-k="inv"><rect x="10" y="268" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="43.0" y="294.0" fill="#111" text-anchor="middle" >inv</text></g><g class="key" data-k="hyp"><rect x="10" y="314" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="43.0" y="340.0" fill="#111" text-anchor="middle" >hyp</text></g><g class="key" data-k="sin"><rect x="10" y="360" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="43.0" y="386.0" fill="#111" text-anchor="middle" >sin</text></g><g class="key" data-k="fun v"><rect x="84" y="176" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="117.0" y="202.0" fill="#111" text-anchor="middle" >fun v</text></g><g class="key" data-k="x^y"><rect x="84" y="222" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="117.0" y="248.0" fill="#111" text-anchor="middle" font-weight="bold">x^y</text></g><g class="key" data-k="x^2"><rect x="84" y="268" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="117.0" y="294.0" fill="#111" text-anchor="middle" >x^2</text></g><g class="key" data-k="log"><rect x="84" y="314" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="117.0" y="340.0" fill="#111" text-anchor="middle" >log</text></g><g class="key" data-k="cos"><rect x="84" y="360" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="117.0" y="386.0" fill="#111" text-anchor="middle" >cos</text></g><g class="key" data-k="EE"><rect x="158" y="176" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="191.0" y="202.0" fill="#111" text-anchor="middle" >EE</text></g><g class="key" data-k="n!"><rect x="158" y="222" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="191.0" y="248.0" fill="#111" text-anchor="middle" >n!</text></g><g class="key" data-k="sqrt"><rect x="158" y="268" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="191.0" y="294.0" fill="#111" text-anchor="middle" >sqrt</text></g><g class="key" data-k="ln"><rect x="158" y="314" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="191.0" y="340.0" fill="#111" text-anchor="middle" >ln</text></g><g class="key" data-k="tan"><rect x="158" y="360" width="66" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="191.0" y="386.0" fill="#111" text-anchor="middle" >tan</text></g><g class="key" data-k="A"><rect x="246" y="176" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="283.0" y="202.0" fill="#999" text-anchor="middle" >A</text></g><g class="key" data-k="AND"><rect x="246" y="222" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="283.0" y="248.0" fill="#111" text-anchor="middle" >AND</text></g><g class="key" data-k="OR"><rect x="246" y="268" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="283.0" y="294.0" fill="#111" text-anchor="middle" >OR</text></g><g class="key" data-k="XOR"><rect x="246" y="314" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="283.0" y="340.0" fill="#111" text-anchor="middle" >XOR</text></g><g class="key" data-k="CMP"><rect x="246" y="360" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="283.0" y="386.0" fill="#111" text-anchor="middle" >CMP</text></g><g class="key" data-k="B"><rect x="328" y="176" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="365.0" y="202.0" fill="#999" text-anchor="middle" >B</text></g><g class="key" data-k="C"><rect x="328" y="222" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="365.0" y="248.0" fill="#999" text-anchor="middle" >C</text></g><g class="key" data-k="D"><rect x="328" y="268" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="365.0" y="294.0" fill="#999" text-anchor="middle" >D</text></g><g class="key" data-k="E"><rect x="328" y="314" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="365.0" y="340.0" fill="#999" text-anchor="middle" >E</text></g><g class="key" data-k="F"><rect x="328" y="360" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="365.0" y="386.0" fill="#999" text-anchor="middle" >F</text></g><g class="key" data-k="("><rect x="410" y="176" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="447.0" y="202.0" fill="#111" text-anchor="middle" font-weight="bold">(</text></g><g class="key" data-k="7"><rect x="410" y="222" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="447.0" y="248.0" fill="#111" text-anchor="middle" >7</text></g><g class="key" data-k="4"><rect x="410" y="268" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="447.0" y="294.0" fill="#111" text-anchor="middle" >4</text></g><g class="key" data-k="1"><rect x="410" y="314" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="447.0" y="340.0" fill="#111" text-anchor="middle" >1</text></g><g class="key" data-k="0"><rect x="410" y="360" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="447.0" y="386.0" fill="#111" text-anchor="middle" >0</text></g><g class="key" data-k=")"><rect x="492" y="176" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="529.0" y="202.0" fill="#111" text-anchor="middle" font-weight="bold">)</text></g><g class="key" data-k="8"><rect x="492" y="222" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="529.0" y="248.0" fill="#111" text-anchor="middle" >8</text></g><g class="key" data-k="5"><rect x="492" y="268" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="529.0" y="294.0" fill="#111" text-anchor="middle" >5</text></g><g class="key" data-k="2"><rect x="492" y="314" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="529.0" y="340.0" fill="#111" text-anchor="middle" >2</text></g><g class="key" data-k="."><rect x="492" y="360" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="529.0" y="386.0" fill="#111" text-anchor="middle" >.</text></g><g class="key" data-k="MS v"><rect x="574" y="176" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="611.0" y="202.0" fill="#111" text-anchor="middle" >MS v</text></g><g class="key" data-k="9"><rect x="574" y="222" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="611.0" y="248.0" fill="#111" text-anchor="middle" >9</text></g><g class="key" data-k="6"><rect x="574" y="268" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="611.0" y="294.0" fill="#111" text-anchor="middle" >6</text></g><g class="key" data-k="3"><rect x="574" y="314" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="611.0" y="340.0" fill="#111" text-anchor="middle" >3</text></g><g class="key" data-k="+/-"><rect x="574" y="360" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="611.0" y="386.0" fill="#111" text-anchor="middle" >+/-</text></g><g class="key" data-k="MR v"><rect x="656" y="176" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="693.0" y="202.0" fill="#999" text-anchor="middle" >MR v</text></g><g class="key" data-k="/"><rect x="656" y="222" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="693.0" y="248.0" fill="#111" text-anchor="middle" font-weight="bold">/</text></g><g class="key" data-k="*"><rect x="656" y="268" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="693.0" y="294.0" fill="#111" text-anchor="middle" font-weight="bold">*</text></g><g class="key" data-k="-"><rect x="656" y="314" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="693.0" y="340.0" fill="#111" text-anchor="middle" font-weight="bold">-</text></g><g class="key" data-k="+"><rect x="656" y="360" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="693.0" y="386.0" fill="#111" text-anchor="middle" >+</text></g><g class="key" data-k="M+ v"><rect x="738" y="176" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="775.0" y="202.0" fill="#999" text-anchor="middle" >M+ v</text></g><g class="key" data-k="MOD"><rect x="738" y="222" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="775.0" y="248.0" fill="#111" text-anchor="middle" >MOD</text></g><g class="key" data-k="LSH"><rect x="738" y="268" width="74" height="38" rx="5" fill="#e4e4e4" stroke="#999"/><text x="775.0" y="294.0" fill="#111" text-anchor="middle" >LSH</text></g><g class="key" data-k="="><rect x="738" y="314" width="74" height="84" rx="5" fill="#e4e4e4" stroke="#999"/><text x="775.0" y="363.0" fill="#111" text-anchor="middle" font-weight="bold">=</text></g></svg></div>
+ <div class="keys" id="keys"></div>
+</div>
+<div id="cap"></div>
+<div class="row">
+ <button onclick="play(0)">▶ All three</button>
+ <button onclick="play(1)">The mistake</button>
+ <button onclick="play(2)">Missing brackets</button>
+ <button onclick="play(3)">The right way</button>
+ <button id="pz" onclick="pause()">Pause</button>
+</div>
+<p class="note">Worksheet, Step 2, last row: BIG is already on the screen. Do not press AC.</p>
+<script>
+const K={};document.querySelectorAll(".key").forEach(g=>{if(!K[g.dataset.k])K[g.dataset.k]=g});
+const BIG="1260000";
+const S=[
+ {tag:"bad",title:"✗ The mistake: starting fresh",steps:[
+  {c:"BIG (1260000) is on the screen from the line above.",e:"",r:BIG},
+  {k:"AC",c:"✗ He presses AC. BIG is gone.",e:"",r:"0"},
+  {k:"1",e:"1",r:"1",c:"Now only 1 / 3 is typed…"},{k:"/",e:"1/",r:"1"},{k:"3",e:"1/3",r:"3"},
+  {k:"=",e:"1/3",r:"0.3333333",c:"✗ 0.333… is just “one third”. The calculator never saw BIG, so this is not the turns."}]},
+ {tag:"bad",title:"✗ Also wrong: no brackets",steps:[
+  {c:"BIG is on the screen. This time AC is skipped, but the brackets are left out.",e:"",r:BIG},
+  {k:"x^y",e:BIG+"^",r:BIG},{k:"1",e:BIG+"^1",r:"1"},{k:"/",e:BIG+"^1/",r:"1"},{k:"3",e:BIG+"^1/3",r:"3"},
+  {k:"=",e:BIG+"^1/3",r:"420000",c:"✗ It did BIG^1 first, then ÷3. That is 420000, nowhere near the turns. The brackets make “1/3” one single power."}]},
+ {tag:"ok",title:"✓ The right way",steps:[
+  {c:"Start with BIG on the screen. Do NOT press AC.",e:"",r:BIG},
+  {k:"x^y",e:BIG+"^",r:BIG,c:"1. Press x^y. It means “to the power of”."},
+  {k:"(",e:BIG+"^(",r:"",c:"2. Open bracket."},
+  {k:"1",e:BIG+"^(1",r:"1"},{k:"/",e:BIG+"^(1/",r:"1"},{k:"3",e:BIG+"^(1/3",r:"3",c:"3. Type 1, /, 3 inside the brackets."},
+  {k:")",e:BIG+"^(1/3)",r:"3",c:"4. Close bracket."},
+  {k:"=",e:BIG+"^(1/3)",r:"108.0082",c:"5. Press =. It shows 108.0082… so TURNS (rounded) = 108. Check: 108 × 108 × 108 = 1259712, close to BIG."}]}
+];
+let timer=null,paused=false,queue=[],qi=0;
+const $=id=>document.getElementById(id);
+function show(sc,st){
+  $('scene').textContent=sc.title;$('scene').className=sc.tag;
+  $('expr').textContent=st.e;$('disp').textContent=st.r===''?'0':st.r;
+  if(st.c)$('cap').textContent=st.c;
+}
+function step(){
+  if(paused)return;
+  if(qi>=queue.length){timer=setTimeout(()=>{qi=0;step()},4000);return}
+  const [sc,st]=queue[qi++];
+  if(st.k){const el=K[st.k];el.classList.add('press');setTimeout(()=>el.classList.remove('press'),550)}
+  show(sc,st);
+  timer=setTimeout(step,st.c&&(st.k==="="||!st.k)?4200:1400);
+}
+function play(n){clearTimeout(timer);paused=false;$('pz').textContent='Pause';
+  const sel=n===0?S:[S[n-1===2?2:n-1]];
+  queue=[];sel.forEach(function(sc){sc.steps.forEach(function(st){queue.push([sc,st])})});qi=0;step()}
+function pause(){paused=!paused;$('pz').textContent=paused?'Resume':'Pause';if(!paused){clearTimeout(timer);step()}}
+play(0);
+</script></body></html>
