@@ -33,23 +33,24 @@ button{font:inherit;background:#3d4a63;color:#fff;border:0;border-radius:8px;pad
 </div>
 <div id="cap"></div>
 <div class="row">
- <button onclick="play(0)">▶ Play both</button>
+ <button onclick="play(0)">▶ Play all</button>
  <button onclick="play(1)">The mistake</button>
  <button onclick="play(2)">The right way</button>
+ <button onclick="play(3)">Whole sequence</button>
  <button id="pz" onclick="pause()">Pause</button>
 </div>
-<p class="note">Worksheet, Step 2, last row: BIG is already on the screen. Do not press AC.</p>
+<p class="note">Worksheet, Step 2: press AC once at the start. In the last row BIG is already on the screen, so do not press AC.</p>
 <script>
 const K={};document.querySelectorAll(".key").forEach(g=>{if(!K[g.dataset.k])K[g.dataset.k]=g});
 const BIG="1260000";
 const S=[
- {tag:"bad",title:"\u2717 The mistake: starting fresh",steps:[
+ {tag:"bad",title:"Part 1 \u00b7 Last row only \u00b7 \u2717 The mistake",steps:[
   {c:"BIG (1260000) is on the screen from the line above.",e:"",r:BIG},
   {k:"AC",c:"\u2717 He presses AC. BIG is gone.",e:"",r:"0"},
   {k:"(",e:"(",r:"0",c:"Then he starts with an open bracket\u2026"},
   {k:"1",e:"(1",r:"1"},{k:"/",e:"(1/",r:"1"},{k:"3",e:"(1/3",r:"3"},
   {k:")",e:"(1/3)",r:"0.3333333",c:"\u2717 As soon as he closes the bracket it shows 0.333\u2026 That is just \u201cone third\u201d. The calculator never saw BIG, so this is not the turns."}]},
- {tag:"ok",title:"✓ The right way",steps:[
+ {tag:"ok",title:"Part 1 \u00b7 Last row only \u00b7 \u2713 The right way",steps:[
   {c:"Start with BIG on the screen. Do NOT press AC.",e:"",r:BIG},
   {k:"x^y",e:BIG+"^",r:BIG,c:"1. Press x^y. It means “to the power of”."},
   {k:"(",e:BIG+"^(",r:"",c:"2. Open bracket."},
@@ -57,6 +58,21 @@ const S=[
   {k:")",e:BIG+"^(1/3)",r:"3",c:"4. Close bracket."},
   {k:"=",e:BIG+"^(1/3)",r:"108.0082",c:"5. Press =. It shows 108.0082… so TURNS (rounded) = 108. Check: 108 × 108 × 108 = 1259712, close to BIG."}]}
 ];
+
+var P2=[],ex="",last="0";
+function ky(k,e,r,c){P2.push({k:k,e:e,r:r,c:c})}
+function num(s,cap){var cur="";for(var i=0;i<s.length;i++){cur+=s.charAt(i);ky(s.charAt(i),ex+cur,cur,i===0?cap:undefined)}ex+=s;last=s}
+function op(k,sym,cap){ex+=sym||k;ky(k,ex,last,cap)}
+function eq(res,cap){ky("=",ex,res,cap);ex=res;last=res}
+P2.push({c:"Part 2 \u00b7 Now the whole of Step 2, start to finish. Press AC once, at the very beginning.",e:"",r:"0"});
+ky("AC","","0");
+num("11250","Row 1: 11250 \u00d7 WHOLE (3.5)");op("*");num("3.5");eq("39375","= 39375");
+op("*");num("16","Row 2: \u00d7 length (16)");eq("630000","= 630000");
+op("*");num("16","Row 3: \u00d7 length again (16)");eq("10080000","= 10080000");
+op("/");num("8","Row 4: \u00f7 across (8)");eq("1260000","= 1260000. This is BIG. Do not press AC.");
+op("x^y","^","Row 5: cube root. BIG stays on the screen, then x^y ( 1 / 3 ) =");op("(");num("1");op("/");num("3");op(")");
+eq("108.0082","TURNS (rounded) = 108. The whole of Step 2 is done.");
+S.push({tag:"ok",title:"Part 2 \u00b7 The whole of Step 2, start to finish",steps:P2});
 let timer=null,paused=false,queue=[],qi=0;
 const $=id=>document.getElementById(id);
 function show(sc,st){
@@ -70,7 +86,7 @@ function step(){
   const [sc,st]=queue[qi++];
   if(st.k){const el=K[st.k];el.classList.add('press');setTimeout(()=>el.classList.remove('press'),550)}
   show(sc,st);
-  timer=setTimeout(step,st.c&&(st.k==="="||!st.k)?4200:1400);
+  timer=setTimeout(step,st.c?(st.k==="="||!st.k?4200:2400):1000);
 }
 function play(n){clearTimeout(timer);paused=false;$('pz').textContent='Pause';
   const sel=n===0?S:[S[n-1]];
